@@ -249,6 +249,7 @@ h1{font-family:var(--cond); padding:0 .04em; font-size:16.2cqw; line-height:.86;
 .yt{position:relative;width:200px;height:200px;margin:14px 0 4px auto;border:2px solid #FFD23F;background:#000;transform:skew(-2deg)}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytcap{font-size:12px;color:#FFD23F;margin:0 0 8px;letter-spacing:.04em;text-align:right}
+.tallywrap{background:#1A0B2E;border-radius:4px;padding:6px 4px 0;min-height:200px}
 </style>
 </head>
 <body data-clarity-mask="true">
@@ -314,17 +315,8 @@ h1{font-family:var(--cond); padding:0 .04em; font-size:16.2cqw; line-height:.86;
  <button class="vclose" type="button" id="fclose" aria-label="Κλείσιμο">✕</button>
  <div class="vbox fbox">
   <h2 id="ftitle">Στείλτε μου μήνυμα</h2>
-  <form name="minyma" id="mform" method="POST" data-netlify="true" netlify-honeypot="website">
-   <input type="hidden" name="form-name" value="minyma">
-   <input type="hidden" name="pigi" id="fpigi" value="">
-   <p class="hp"><label>Μην το συμπληρώσετε: <input name="website" tabindex="-1" autocomplete="off"></label></p>
-   <label for="fname">Όνομα</label><input id="fname" name="onoma" autocomplete="name" required>
-   <label for="ftel">Τηλέφωνο</label><input id="ftel" name="tilefono" type="tel" inputmode="tel" autocomplete="tel" required>
-   <label for="fmsg">Μήνυμα</label><textarea id="fmsg" name="minyma" rows="5" placeholder="Π.χ. τάξη του παιδιού, μάθημα, τι σας απασχολεί" required></textarea>
-   <p class="fnote">Τα στοιχεία σας τα βλέπω μόνο εγώ και τα χρησιμοποιώ μόνο για να σας απαντήσω.</p>
-   <div class="vbtns"><button type="submit" class="send" id="fsend">Αποστολή</button></div>
-   <p class="fstat" id="fstat" role="status"></p>
-  </form>
+  <div class="tallywrap"><iframe id="tallyf" title="Φόρμα μηνύματος" loading="lazy" width="100%" height="430" frameborder="0" marginheight="0" marginwidth="0"></iframe></div>
+  <p class="fnote">Τα στοιχεία σας τα βλέπω μόνο εγώ και τα χρησιμοποιώ μόνο για να σας απαντήσω.</p>
  </div>
 </div>
 <div class="cbar" id="cbar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
@@ -371,23 +363,22 @@ h1{font-family:var(--cond); padding:0 .04em; font-size:16.2cqw; line-height:.86;
 })();
 </script>
 <script>
-/* Φόρμα μηνύματος: πάει στο Netlify Forms (φόρμα «minyma»). Η πηγή ?src= μπαίνει κρυφά στο πεδίο «pigi». */
+/* Φόρμα μηνύματος: Tally (φόρμα QorL9k), τα μηνύματα έρχονται στο email. Η πηγή ?src= περνά στο κρυφό πεδίο «pigi». */
 (function(){
-  var m=document.getElementById('fmodal'), f=document.getElementById('mform'), st=document.getElementById('fstat'), btn=document.getElementById('fsend');
+  var m=document.getElementById('fmodal'), fr=document.getElementById('tallyf');
   var src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^\w-]/g,'').slice(0,30);
-  document.getElementById('fpigi').value=src;
-  function open(){ m.hidden=false; document.body.style.overflow=''; document.body.style.overflow='hidden'; document.getElementById('fname').focus(); if(window.clarity) window.clarity('event','forma_anoigma'); }
+  var url='https://tally.so/embed/QorL9k?hideTitle=1&transparentBackground=1&dynamicHeight=1&pigi='+encodeURIComponent(src);
+  function open(){ if(!fr.src) fr.src=url; m.hidden=false; document.body.style.overflow='hidden'; if(window.clarity) window.clarity('event','forma_anoigma'); }
   function close(){ m.hidden=true; document.body.style.overflow=''; document.getElementById('msgopen').focus(); }
   document.getElementById('msgopen').addEventListener('click',open);
   document.getElementById('fclose').addEventListener('click',close);
   m.addEventListener('click',function(e){ if(e.target===m) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) close(); });
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); btn.disabled=true; st.textContent='Αποστολή…';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-      .then(function(r){ if(!r.ok) throw 0; f.reset(); document.getElementById('fpigi').value=src; st.textContent='Ευχαριστώ! Το μήνυμα στάλθηκε. Θα σας απαντήσω σύντομα.'; if(window.fxConfetti) fxConfetti(); if(window.clarity) window.clarity('event','forma_apostoli'); })
-      .catch(function(){ st.textContent='Δεν στάλθηκε. Δοκιμάστε ξανά ή καλέστε στο 693 612 4103.'; })
-      .then(function(){ btn.disabled=false; });
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://tally.so'||typeof e.data!=='string') return;
+    try{ var d=JSON.parse(e.data); }catch(x){ return; }
+    if(d.event==='Tally.FormSubmitted'){ if(window.fxConfetti) fxConfetti(); if(window.clarity) window.clarity('event','forma_apostoli'); }
+    if(d.event==='Tally.Resized'&&d.payload&&d.payload.height) fr.style.height=d.payload.height+'px';
   });
 })();
 </script>
