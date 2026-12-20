@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Μαθηματικά & Φυσική · Γυμνάσιο · Λύκειο · Χαλάνδρι</title>
+<meta name="description" content="Μαθηματικά & Φυσική για Γυμνάσιο και Λύκειο, διά ζώσης ή online, με προσωπική εφαρμογή για κάθε παιδί. 15 €, πρώτο μάθημα δωρεάν. 693 612 4103.">
+<meta name="theme-color" content="#2A0F4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800;900&family=Fira+Sans+Extra+Condensed:ital,wght@0,800;0,900;1,800;1,900&display=swap">
+<style>
+:root{--navy:#18213D; --yellow:#FFC21A; --white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0; overflow-x:hidden}
+body{font-family:Commissioner,system-ui,sans-serif; color:var(--navy); background:#F3A04A;
+  background:linear-gradient(160deg,#FFC23C 0%,#FF9F45 35%,#F58A4E 70%,#4FB79A 100%);
+  min-height:100svh; -webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{display:flex; flex-direction:column; align-items:center; padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}
+
+/* ===== το φυλλάδιο (πρώτη οθόνη) — όλα τα μεγέθη σε cqw, ώστε να μικραίνει ακριβώς σαν εικόνα ===== */
+.flyer{container-type:inline-size; width:min(100vw, 600px); position:relative}
+@media (max-width:640px){ .flyer{width:100vw} }
+.fi{padding:4.5cqw 5.5cqw 4.5cqw}
+.tag{display:inline-block; background:var(--yellow); color:var(--navy); font-weight:900; letter-spacing:.22em; font-size:3.4cqw; padding:1.2cqw 2.6cqw; border-radius:1.6cqw}
+h1{margin:.6cqw 0 0; font-weight:900; font-size:11.9cqw; white-space:nowrap; line-height:.95; letter-spacing:-.025em}
+.row{display:grid; grid-template-columns:minmax(0,1fr) 21cqw; gap:2.6cqw; align-items:start; margin-top:2.2cqw}
+.sub{font-size:3.25cqw; font-weight:700; color:var(--navy); margin:1.4cqw 0 2.2cqw}
+.sub b{color:#fff; font-weight:900; font-size:4.2cqw}
+.extra{display:flex; align-items:center; gap:2cqw; background:var(--navy); color:#fff; border-radius:99px; padding:1cqw 1.2cqw; font-size:2.9cqw; font-weight:700}
+.extra span{background:var(--yellow); color:var(--navy); border-radius:99px; padding:.9cqw 2.4cqw; font-weight:900; white-space:nowrap}
+.modes{display:grid; gap:1.6cqw}
+.modes>div:not(.mwrap){background:var(--yellow); border-radius:1.6cqw; text-align:center; font-weight:900; font-size:3.4cqw; padding:2.6cqw 0}
+.mwrap{position:relative}
+.mode{all:unset; box-sizing:border-box; display:block; width:100%; cursor:pointer; position:relative; background:var(--yellow); border-radius:1.6cqw; text-align:center; font-weight:900; font-size:3.4cqw; padding:2.6cqw 0}
+.mode:focus-visible{outline:.8cqw solid var(--navy)}
+.mode .q{background:var(--navy); color:var(--yellow); top:-1.6cqw; right:-1.6cqw}
+.bubble.down{bottom:auto; top:calc(100% + 3cqw); text-align:left}
+.bubble.down:after{bottom:auto; top:-9px; border-top:0; border-bottom:10px solid #fff; border-top-color:transparent}
+.how{letter-spacing:.24em; font-weight:800; font-size:2.2cqw; margin:2.4cqw 0 1.6cqw}
+
+.grid{position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3cqw}
+.card{all:unset; box-sizing:border-box; cursor:pointer; background:#fff; border-radius:2cqw; padding:1cqw; display:flex; flex-direction:column; gap:.6cqw;
+  box-shadow:0 1cqw 3cqw rgba(24,33,61,.18); transition:transform .15s}
+.card:active{transform:scale(.97)} .card:focus-visible{outline:.8cqw solid var(--navy)}
+.card .t{font-weight:700; font-size:3.45cqw; text-align:center; line-height:1.15; padding:.4cqw 0; white-space:nowrap}
+.card.bot{flex-direction:column-reverse}
+.ph{position:relative; border-radius:1.3cqw; overflow:hidden; aspect-ratio:1.09}
+.ph img{width:100%; height:100%; object-fit:cover; display:block}
+.play{position:absolute; right:2cqw; bottom:2cqw; display:flex; align-items:center; gap:1.2cqw; background:rgba(24,33,61,.82); color:#fff; border-radius:99px;
+  padding:1cqw 2.2cqw 1cqw 1.2cqw; font-size:2.6cqw; font-weight:800}
+.play i{width:5cqw; height:5cqw; border-radius:50%; background:var(--yellow); display:grid; place-items:center}
+.play i:before{content:"+"; color:var(--navy); font-weight:900; font-size:4.4cqw; line-height:1}
+.target{position:absolute; left:50%; top:50%; width:16cqw; height:16cqw; transform:translate(-50%,-50%); border-radius:50%; background:#F58A3C; display:grid; place-items:center; pointer-events:none; box-shadow:0 0 0 .6cqw rgba(255,255,255,.25)}
+
+.foot{display:grid; grid-template-columns:minmax(0,1fr) 25cqw; gap:3cqw; align-items:center; margin-top:3cqw}
+.tel{font-weight:900; font-size:8.6cqw; white-space:nowrap; letter-spacing:-.02em; line-height:1; text-decoration:none; display:block}
+.cred{font-size:2.45cqw; font-weight:700; margin-top:1cqw; line-height:1.35}
+.cred em{font-style:normal; font-weight:500; display:block; opacity:.85}
+.pwrap{position:relative}
+.price{all:unset; box-sizing:border-box; display:block; width:100%; cursor:pointer; position:relative; background:var(--navy); color:#fff; border-radius:2.4cqw; text-align:center; padding:2.4cqw 1.6cqw 2cqw}
+.price:focus-visible{outline:.8cqw solid #fff}
+.q{position:absolute; top:1.2cqw; right:1.2cqw; width:4cqw; height:4cqw; border-radius:50%; background:var(--yellow); color:var(--navy); font-style:normal; font-weight:900; font-size:2.6cqw; display:grid; place-items:center}
+.bubble{position:absolute; right:0; bottom:calc(100% + 3cqw); width:min(78cqw,340px); background:#fff; color:var(--navy); border-radius:14px; padding:14px 16px 4px; font-size:15px; line-height:1.45; font-weight:600; box-shadow:0 12px 30px rgba(24,33,61,.3); z-index:30}
+.bubble[hidden]{display:none}
+.bubble p{margin:0 0 10px}
+.bubble:after{content:""; position:absolute; right:10cqw; bottom:-9px; border:10px solid transparent; border-bottom:0; border-top-color:#fff}
+.price b{display:block; font-size:10cqw; font-weight:900; line-height:1}
+.price span{display:inline-block; margin-top:1.4cqw; background:var(--yellow); color:var(--navy); border-radius:1.2cqw; padding:.8cqw 1.6cqw; font-weight:800; font-size:2.5cqw}
+
+/* ===== κάτω από το φυλλάδιο: επικοινωνία ===== */
+.contact{width:min(100vw,600px); padding:6px 16px 0}
+.wa{display:flex; align-items:center; justify-content:center; gap:10px; min-height:58px; border-radius:16px; background:var(--navy); color:#fff; text-decoration:none; font-weight:900; font-size:18px; box-shadow:0 8px 22px rgba(24,33,61,.25)}
+.wa svg{width:26px; height:26px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.two a{display:flex; align-items:center; justify-content:center; min-height:50px; border-radius:14px; background:rgba(255,255,255,.9); text-decoration:none; font-weight:800; font-size:16px}
+.note{text-align:center; font-size:13px; margin:14px 0 0; font-weight:600}
+.cset{all:unset; cursor:pointer; text-decoration:underline; font-size:13px}
+
+/* ===== παράθυρο βίντεο ===== */
+.vmodal{position:fixed; inset:0; z-index:60; background:rgba(10,14,28,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px}
+.vmodal[hidden]{display:none}
+.vbox{background:#fff; color:var(--navy); border-radius:18px; width:min(100%,520px); max-height:86svh; overflow:auto; padding:0 0 18px}
+.vbox img{width:100%; aspect-ratio:1.6; object-fit:cover; display:block; border-radius:18px 18px 0 0}
+.vmodal h2{margin:16px 20px 8px; font-size:22px; font-weight:900}
+.vtext{margin:0 20px; font-size:16.5px; line-height:1.5; font-weight:500}
+.vtext p{margin:0 0 10px}
+.vmodal .vbtns{display:flex; gap:10px; margin:8px 20px 0; flex-wrap:wrap}
+.vmodal .vbtns a,.vmodal .vbtns button{all:unset; cursor:pointer; min-height:48px; padding:0 18px; display:flex; align-items:center; border-radius:14px; font-weight:800; font-size:16px}
+.vmodal .vbtns a{background:var(--navy); color:#fff} .vmodal .vbtns button{background:#EEF0F5; color:var(--navy)}
+.vclose{all:unset; position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:12px; z-index:2; color:#fff; font-size:30px; width:48px; height:48px; display:grid; place-items:center; cursor:pointer}
+
+.msg{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:center; width:100%; min-height:56px; border-radius:16px; background:var(--navy); color:#fff; font-weight:900; font-size:18px; box-shadow:0 8px 22px rgba(24,33,61,.25); margin-top:6px}
+.msg:focus-visible{outline:3px solid #fff}
+.fbox{padding:6px 20px 16px}
+.vmodal .fbox h2{margin:16px 0 4px}
+.vmodal .fbox .vbtns .send{background:var(--navy); color:#fff}
+.fbox label{display:block; font-weight:800; font-size:15px; margin:12px 0 6px}
+.fbox input,.fbox textarea{width:100%; font:inherit; font-size:16px; padding:12px; border:2px solid #D5D9E3; border-radius:12px; color:var(--navy); background:#fff}
+.fbox input:focus,.fbox textarea:focus{outline:none; border-color:var(--navy)}
+.fbox .hp{position:absolute; left:-9999px}
+.fnote{font-size:13px; margin:10px 0 0; opacity:.8}
+.fbox .vbtns{margin:12px 0 0}
+.fbox .send{all:unset; cursor:pointer; min-height:50px; padding:0 26px; display:flex; align-items:center; border-radius:14px; background:var(--navy); color:#fff; font-weight:900; font-size:17px}
+.fbox .send[disabled]{opacity:.6}
+.fstat{font-weight:800; margin:12px 0 0; min-height:1em}
+/* ===== κινήσεις (σβήνουν αν ο χρήστης έχει ζητήσει λιγότερη κίνηση) ===== */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes up{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes drop{0%{opacity:0; transform:translateY(-.6em) scale(1.3)} 70%{opacity:1; transform:translateY(.05em) scale(.98)} 100%{transform:none}}
+  @keyframes pop{0%{opacity:0; transform:scale(.85)} 70%{opacity:1; transform:scale(1.04)} 100%{transform:none}}
+  @keyframes spin{from{opacity:0; transform:translate(-50%,-50%) rotate(-200deg) scale(.3)} to{opacity:1; transform:translate(-50%,-50%) rotate(0) scale(1)}}
+  @keyframes pulse{0%,80%,100%{transform:scale(1)} 88%{transform:scale(1.35)}}
+  @keyframes nudge{0%,90%,100%{transform:none} 94%{transform:translateY(-4%) scale(1.03)}}
+  .tag{animation:up .5s .05s both}
+  h1 .l{display:inline-block; animation:drop .55s both; animation-delay:calc(.15s + var(--i) * .05s)}
+  .row{animation:up .5s .7s both}
+  .how{animation:up .5s .85s both}
+  .card{animation:pop .5s both}
+  .card:nth-of-type(1){animation-delay:.95s} .card:nth-of-type(2){animation-delay:1.05s} .card:nth-of-type(3){animation-delay:1.15s} .card:nth-of-type(4){animation-delay:1.25s}
+  .target{animation:spin .8s 1.4s both cubic-bezier(.2,.8,.3,1.2)}
+  .foot{animation:up .5s 1.5s both}
+  .msg,.note{animation:up .5s 1.65s both}
+  .q{animation:pulse 4s 2.5s infinite}
+  .price{animation:nudge 5s 3s infinite}
+  .vtext p{animation:up .45s both} .vtext p:nth-child(2){animation-delay:.12s} .vtext p:nth-child(3){animation-delay:.24s} .vtext p:nth-child(4){animation-delay:.36s} .vtext p:nth-child(5){animation-delay:.48s}
+  .bubble:not([hidden]){animation:pop .3s both}
+}
+/* ===== εφέ «παιχνιδιού» ===== */
+#fx{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+.wrap{position:relative; z-index:1}
+.ball{position:absolute; width:4.4cqw; height:4.4cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#FFC21A 45%,#E0262B); box-shadow:0 0 2cqw #FFC21A; z-index:5; pointer-events:none; left:0; top:0}
+.traj{position:absolute; inset:0; pointer-events:none; z-index:4; overflow:visible}
+.spark{position:absolute; width:1.6cqw; height:1.6cqw; border-radius:50%; pointer-events:none; z-index:6}
+.ring{position:fixed; width:60px; height:60px; border-radius:50%; border:4px solid #FFC21A; box-shadow:0 0 18px #FFC21A; z-index:75; pointer-events:none}
+.glyph{position:fixed; z-index:76; pointer-events:none; font-weight:900; text-shadow:0 2px 0 rgba(24,33,61,.5),0 0 10px rgba(255,194,26,.6)}
+.conf{position:fixed; top:0; left:0; width:9px; height:14px; z-index:80; pointer-events:none; border-radius:2px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes wave{0%,86%,100%{transform:none; color:var(--navy); text-shadow:none} 92%{transform:translateY(-.1em); color:#fff; text-shadow:0 0 .12em #FFC21A,0 .05em 0 var(--navy)}}
+  h1 .l{animation:drop .55s both, wave 7s infinite; animation-delay:calc(.15s + var(--i) * .05s), calc(3s + var(--i) * .07s)}
+  @keyframes hit{0%{transform:translate(-50%,-50%) scale(1)} 30%{transform:translate(-50%,-50%) scale(1.25) rotate(-8deg)} 100%{transform:translate(-50%,-50%) scale(1)}}
+  .target.hit{animation:hit .5s both}
+}
+@media (prefers-reduced-motion:reduce){ #fx,.ball,.traj{display:none} }
+/* ===== ΘΕΜΑ «ΑΦΙΣΑ ΗΛΙΟΒΑΣΙΛΕΜΑ»: όλο το φυλλάδιο σε ύφος εξωφύλλου (ροζ/μωβ/πορτοκαλί, πλάγια έντονα γράμματα, φωτογραφίες σε δίχρωμο τόνο) ===== */
+body{background:#0E0618; color:#fff}
+body:before{content:""; position:fixed; inset:0; z-index:0; background:radial-gradient(120% 70% at 50% 110%,#FF7A3D 0%,#C2307A 40%,#2A0F4F 75%,#0E0618 100%)}
+.grainall{position:fixed; inset:-50%; z-index:2; opacity:.12; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.flyer{background:linear-gradient(180deg,#2A0F4F 0%,#7A1E6E 30%,#C2307A 62%,#FF7A3D 100%)}
+@media (min-width:1024px){ body .flyer{background:linear-gradient(180deg,#2A0F4F 0%,#7A1E6E 30%,#C2307A 62%,#FF7A3D 100%); box-shadow:0 0 0 6px #1A0B30,0 30px 80px rgba(0,0,0,.6)} }
+.tag{background:#FFE45C; color:#2A0F4F; font-style:italic}
+h1,h1 .l{font-style:italic; background:linear-gradient(180deg,#FFF6C8 0%,#FFC23C 45%,#FF4D8D 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+h1{filter:drop-shadow(0 .05em 0 #1A0B30) drop-shadow(0 0 .18em rgba(255,77,141,.6))}
+.sub{color:#fff} .sub b{color:#FFE45C; font-style:italic}
+.extra{background:#1A0B30; box-shadow:0 0 0 2px #FF4D8D}
+.extra span{background:#FFE45C}
+.modes>div:not(.mwrap),.mode{background:#FFC23C; color:#2A0F4F; font-style:italic; box-shadow:0 .8cqw 0 #1A0B30}
+.mode .q{background:#FF4D8D; color:#fff}
+.how{color:#FFE45C; text-shadow:0 2px 0 #1A0B30}
+.card{background:#1A0B30; box-shadow:0 1cqw 0 #FF4D8D,0 2cqw 4cqw rgba(0,0,0,.4)}
+.card .t{color:#FFE45C; font-style:italic; font-weight:900; text-shadow:0 2px 0 #000}
+.ph img{filter:saturate(1.5) contrast(1.15)}
+.ph:before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(160deg,rgba(255,77,141,.5),rgba(255,122,61,.3) 50%,rgba(42,15,79,.5)); mix-blend-mode:multiply}
+.play{z-index:2; background:rgba(26,11,48,.85)} .play i{background:#FFC23C}
+.target{background:#FF4D8D; box-shadow:0 0 0 .6cqw #1A0B30,0 0 3cqw #FF4D8D}
+.tel{font-style:italic; background:linear-gradient(180deg,#FFF6C8,#FFC23C 50%,#FF4D8D); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 .05em 0 #1A0B30)}
+.cred{color:#fff} .cred em{color:#FFE45C}
+.price{background:#1A0B30; box-shadow:0 0 0 .6cqw #FFC23C,0 0 3cqw rgba(255,194,26,.5)}
+.price b{font-style:italic; color:#FFE45C}
+.price span{background:#FF4D8D; color:#fff}
+.q{background:#FF4D8D; color:#fff}
+.msg{background:linear-gradient(90deg,#FF4D8D,#FF7A3D); color:#fff; font-style:italic; box-shadow:0 6px 0 #1A0B30,0 10px 30px rgba(255,77,141,.5)}
+.note{color:#fff} .cset{color:#FFE45C}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes wave{0%,86%,100%{transform:none; filter:none} 92%{transform:translateY(-.1em); filter:brightness(1.5)}}
+}
+/* εσωτερικά παράθυρα στο ίδιο ύφος */
+.vmodal{background:rgba(14,6,24,.88)}
+.vbox{background:linear-gradient(180deg,#2A0F4F 0%,#5A1760 45%,#7A1E6E 100%); color:#fff; box-shadow:0 0 0 3px #FF4D8D,0 20px 60px rgba(0,0,0,.6)}
+.vbox img{filter:saturate(1.5) contrast(1.15)}
+.vmodal h2{font-style:italic; font-weight:900; background:linear-gradient(180deg,#FFF6C8,#FFC23C 50%,#FF4D8D); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 2px 0 #1A0B30)}
+.vtext{color:#fff}
+.vmodal .vbtns button{background:#FFC23C; color:#2A0F4F; font-style:italic}
+.bubble{background:#2A0F4F; color:#fff; box-shadow:0 0 0 2px #FF4D8D,0 12px 30px rgba(0,0,0,.5)}
+.bubble:after{border-top-color:#2A0F4F}
+.bubble.down:after{border-bottom-color:#2A0F4F; border-top-color:transparent}
+.fbox label{color:#FFE45C; font-style:italic}
+.fbox input,.fbox textarea{background:#1A0B30; color:#fff; border-color:#7A1E6E}
+.fbox input:focus,.fbox textarea:focus{border-color:#FF4D8D}
+.fbox textarea::placeholder{color:rgba(255,255,255,.5)}
+.vmodal .fbox .vbtns .send{background:linear-gradient(90deg,#FF4D8D,#FF7A3D); color:#fff; font-style:italic}
+.fnote{color:rgba(255,255,255,.8)} .fstat{color:#FFE45C}
+.cbar{background:rgba(42,15,79,.97); box-shadow:0 0 0 2px #FF4D8D,0 10px 30px rgba(0,0,0,.4)}
+.cbar button{background:#FFC23C; color:#2A0F4F}
+/* ===== cookies (ίδιο κείμενο με πριν) ===== */
+.cbar{position:fixed; z-index:40; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom,0px)); width:calc(100% - 24px); max-width:600px;
+  background:rgba(24,33,61,.96); color:#fff; border-radius:16px; padding:12px 14px; font-size:13px; line-height:1.35; box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cbar[hidden]{display:none}
+.cbar p{margin:0 0 10px} .cbar a{color:var(--yellow)}
+.cbar .cb{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cbar button{min-height:44px; border-radius:12px; font:inherit; font-weight:800; cursor:pointer; border:0; background:var(--yellow); color:var(--navy)}
+
+@media (min-width:1024px){
+  .wrap{flex-direction:row; justify-content:center; align-items:center; gap:40px; min-height:100svh; padding:2svh 24px}
+  .flyer{width:min(600px, calc(96svh * .55)); border-radius:18px; box-shadow:0 20px 60px rgba(24,33,61,.25); background:linear-gradient(160deg,#FFC23C 0%,#FF9F45 40%,#F58A4E 75%,#4FB79A 100%)}
+  .contact{width:340px; padding:0}
+}
+.cbar{background:rgba(42,15,79,.97); box-shadow:0 0 0 2px #FF4D8D,0 10px 30px rgba(0,0,0,.4)}
+.cbar button{background:#FFC23C; color:#2A0F4F}
+/* ===== πιο κοντά σε αφίσα-κολάζ: ψηλά στενά γράμματα, μαύρα πλαίσια, τιρκουάζ-ροζ τόνος ===== */
+:root{--cond:"Fira Sans Extra Condensed",Commissioner,sans-serif; --teal:#2EC4B6}
+h1{font-family:var(--cond); padding:0 .04em; font-size:16.2cqw; line-height:.86; letter-spacing:0; font-style:italic; font-weight:900; text-transform:uppercase}
+.tel,.price b,.card .t,.tag,.modes>div:not(.mwrap),.mode,.vmodal h2,.msg{font-family:var(--cond); letter-spacing:.01em}
+.tel{font-size:11cqw} .price b{font-size:12cqw}
+.card .t{font-size:3.8cqw; text-transform:uppercase; padding:1cqw .6cqw .6cqw; overflow:hidden; text-overflow:clip}
+.tag{font-size:3.8cqw; letter-spacing:.18em}
+.mode,.modes>div:not(.mwrap){font-size:4.6cqw; text-transform:uppercase}
+.grid{gap:1.6cqw; background:#000; padding:1.6cqw; border-radius:0; box-shadow:0 0 0 .5cqw #FFE45C}
+.card{border-radius:0; padding:0; box-shadow:none; background:#000}
+.card .ph{border-radius:0}
+.ph img{filter:saturate(1.6) contrast(1.25) brightness(1.05)}
+.ph:before{background:linear-gradient(150deg,rgba(46,196,182,.45) 0%,rgba(46,196,182,0) 40%,rgba(255,77,141,.45) 75%,rgba(255,122,61,.55) 100%); mix-blend-mode:color; opacity:.9}
+.ph:after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.target{box-shadow:0 0 0 .8cqw #000,0 0 3cqw #FF4D8D}
+.extra{box-shadow:0 0 0 2px var(--teal)}
+.how{color:var(--teal)}
+.price{border-radius:0; box-shadow:0 0 0 .6cqw #000,0 0 0 1.2cqw #FFE45C}
+.tag{border-radius:0; transform:skewX(-8deg)}
+.mode,.modes>div:not(.mwrap){border-radius:0; transform:skewX(-8deg)}
+@media (min-width:1024px){ body .flyer{border-radius:0; box-shadow:0 0 0 8px #000,0 0 0 11px #FFE45C,0 30px 80px rgba(0,0,0,.6)} }
+.vbox{border-radius:0; box-shadow:0 0 0 4px #000,0 0 0 7px #FF4D8D,0 20px 60px rgba(0,0,0,.6)}
+.vbox img{border-radius:0}
+.vmodal h2{font-size:30px; text-transform:uppercase}
+.msg{border-radius:0; transform:skewX(-6deg); font-size:22px; text-transform:uppercase}
+/* κουμπί μουσικής */
+.music{all:unset; box-sizing:border-box; position:fixed; z-index:50; right:12px; top:calc(12px + env(safe-area-inset-top,0px)); display:flex; align-items:center; gap:6px; min-height:40px; padding:0 12px; cursor:pointer;
+  background:#1A0B30; color:#FFE45C; font-family:"Fira Sans Extra Condensed",Commissioner,sans-serif; font-weight:900; font-style:italic; font-size:15px; text-transform:uppercase; box-shadow:0 0 0 2px #FF4D8D,0 6px 18px rgba(0,0,0,.4); transform:skewX(-8deg)}
+.music:focus-visible{outline:3px solid #fff}
+.music .mi{font-size:18px; font-style:normal}
+.eqz{display:none; align-items:flex-end; gap:2px; height:14px}
+.eqz i{width:3px; background:#FF4D8D; height:40%}
+.music[aria-pressed="true"] .eqz{display:flex}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes eqb{0%,100%{height:30%} 50%{height:100%}}
+  .music[aria-pressed="true"] .eqz i{animation:eqb .5s infinite} .eqz i:nth-child(2){animation-delay:.15s!important} .eqz i:nth-child(3){animation-delay:.3s!important}
+}
+.yt{position:relative;width:200px;height:200px;margin:14px 0 4px auto;border:2px solid #FFD23F;background:#000;transform:skew(-2deg)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytcap{font-size:12px;color:#FFD23F;margin:0 0 8px;letter-spacing:.04em;text-align:right}
+</style>
+</head>
+<body data-clarity-mask="true">
+<button type="button" class="music" id="music" aria-pressed="false" aria-label="Μουσική"><span class="mi">♪</span><span id="mt">Μουσική</span><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grainall" aria-hidden="true"></div>
+<div class="wrap" id="fylladio">
+<main class="flyer" aria-label="Μαθηματικά & Φυσική για Γυμνάσιο και Λύκειο">
+ <div class="fi">
+  <span class="tag">ΓΥΜΝΑΣΙΟ · ΛΥΚΕΙΟ</span>
+  <h1>ΜΑΘΗΜΑΤΙΚΑ</h1>
+  <div class="row">
+   <div>
+    <p class="sub"><b>& Φυσική</b> · με προσωπική εφαρμογή για κάθε παιδί</p>
+    <div class="extra"><span>+ ΕΞΤΡΑ</span>Προετοιμασία για διαγωνίσματα & επαναλήψεις</div>
+    <div class="how">ΠΩΣ ΓΙΝΕΤΑΙ ΤΟ ΜΑΘΗΜΑ</div>
+   </div>
+   <div class="modes"><div class="mwrap"><button type="button" class="mode" id="zosis" aria-expanded="false" aria-controls="bzosis">Διά ζώσης<i class="q" aria-hidden="true">?</i></button>
+     <div class="bubble down" id="bzosis" role="tooltip" hidden><p>Μένω στο Χαλάνδρι. Για τα μαθήματα διά ζώσης έρχομαι στο σπίτι σας, στο Χαλάνδρι και στις γύρω περιοχές.</p></div></div><div>Online</div></div>
+  </div>
+
+  <div class="grid">
+   <button class="card" type="button" data-v="1-ektypomenes-simeioseis" data-t="Εκτυπωμένες σημειώσεις"><span class="t">Εκτυπωμένες σημειώσεις</span><span class="ph"><img src="img/1-ektypomenes-simeioseis.jpg" alt="Εκτυπωμένες σημειώσεις στο τέλος του μαθήματος"><span class="play"><i></i>Περισσότερα</span></span></button>
+   <button class="card" type="button" data-v="2-diadrastika-montela" data-t="Διαδραστικά μοντέλα"><span class="t">Διαδραστικά μοντέλα</span><span class="ph"><img src="img/2-diadrastika-montela.jpg" alt="Διαδραστικό μοντέλο φυσικής σε tablet"><span class="play"><i></i>Περισσότερα</span></span></button>
+   <button class="card bot" type="button" data-v="3-apories-aythimeron" data-t="Απορίες αυθημερόν"><span class="t">Απορίες αυθημερόν</span><span class="ph"><img src="img/3-apories-aythimeron.jpg" alt="Ο μαθητής στέλνει απορία από το tablet"><span class="play"><i></i>Περισσότερα</span></span></button>
+   <button class="card bot" type="button" data-v="4-elegxos-proodou" data-t="Έλεγχος προόδου"><span class="t">Έλεγχος προόδου</span><span class="ph"><img src="img/4-elegxos-proodou.jpg" alt="Ο γονιός βλέπει την πρόοδο του παιδιού"><span class="play"><i></i>Περισσότερα</span></span></button>
+   <div class="target" aria-hidden="true"><svg viewBox="0 0 100 100" width="78%" height="78%"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="40" fill="#E0262B"/><circle cx="50" cy="50" r="30" fill="#fff"/><circle cx="50" cy="50" r="20" fill="#E0262B"/><circle cx="50" cy="50" r="9" fill="#FFC21A"/><line x1="50" y1="50" x2="86" y2="16" stroke="#18213D" stroke-width="4" stroke-linecap="round"/><path d="M82 10 L96 8 L90 22 Z" fill="#2BA36B"/></svg></div>
+  </div>
+
+  <div class="foot">
+   <div>
+    <a class="tel" href="tel:+306936124103">693 612 4103</a>
+    <div class="cred">Μαθηματικός ΕΚΠΑ · Μεταπτυχιακά σε Φυσική & Στατιστική · 20 χρόνια εμπειρίας<em>Πατήστε μια φωτογραφία και διαβάστε πώς δουλεύουμε.</em></div>
+   </div>
+   <div class="pwrap"><button type="button" class="price" id="price" aria-expanded="false" aria-controls="bubble"><b>15 €</b><span>Πρώτο μάθημα δωρεάν</span><i class="q" aria-hidden="true">?</i></button>
+    <div class="bubble" id="bubble" role="tooltip" hidden><p>Οι πρώτες συναντήσεις με το παιδί και με εσάς είναι δωρεάν, μέχρι να καταλήξουμε μαζί σε ένα κοινό πλάνο.</p><p>Κάθε μαθητής είναι ξεχωριστή περίπτωση. Όταν κατασταλάξουμε στο πρόγραμμά μας και δούμε ότι το παιδί συνεργάζεται και αποδίδει, τότε συζητάμε για την αμοιβή, η οποία καταβάλλεται από εκεί και πέρα.</p></div></div>
+  </div>
+ </div>
+</main>
+
+<section class="contact" id="epikoinonia" aria-label="Επικοινωνία">
+ 
+ <button type="button" class="msg" id="msgopen">✉️ Στείλτε μου μήνυμα</button>
+ <p class="note">Στο σπίτι σας στο Χαλάνδρι και γύρω, ή online.<br><button type="button" class="cset" id="cset" hidden>Ρυθμίσεις cookies</button></p>
+</section>
+</div>
+
+<template id="txt-1-ektypomenes-simeioseis"><p>Σε κάθε μάθημα γράφουμε σε tablet με ηλεκτρονική γραφίδα: τη θεωρία με απλά λόγια, λυμένα παραδείγματα βήμα βήμα και τις ασκήσεις που δουλέψαμε μαζί.</p><p>Στο τέλος του μαθήματος οι σημειώσεις τυπώνονται επί τόπου. Το παιδί τις βάζει στον φάκελό του και, μάθημα με μάθημα, φτιάχνει το δικό του πλήρες τετράδιο για όλη την ύλη.</p><p>Εκτός από τις σημειώσεις σε χαρτί, το παιδί έχει και τη δική του προσωπική εφαρμογή. Εκεί βρίσκεται όλο το ιστορικό των μαθημάτων του, από το πρώτο μέχρι το τελευταίο.</p><p>Με το εργαλείο αναζήτησης βρίσκει σε δευτερόλεπτα οποιοδήποτε κεφάλαιο, τύπο ή άσκηση της ύλης. Η εφαρμογή είναι ο δικός του χώρος για να οργανώνει πλήρως την ύλη, ώστε να μη χάνεται τίποτα.</p><p>Έτσι, πριν από ένα διαγώνισμα δεν ψάχνει πρόχειρα. Διαβάζει από καθαρές, οργανωμένες σημειώσεις, γραμμένες στα μέτρα του.</p></template>
+<template id="txt-2-diadrastika-montela"><p>Πολλές έννοιες στα Μαθηματικά και στη Φυσική δυσκολεύουν γιατί στο βιβλίο είναι ακίνητες: μια γραφική παράσταση, ένα τρίγωνο, δύο δυνάμεις που ασκούνται σε ένα σώμα.</p><p>Στο μάθημα τις ανοίγουμε στο tablet ως διαδραστικά μοντέλα. Το παιδί σέρνει ένα σημείο, αλλάζει μια τιμή ή μια γωνία και βλέπει αμέσως τι αλλάζει στο σχήμα και στους αριθμούς.</p><p>Για παράδειγμα, στις δυνάμεις αλλάζει το μέγεθος και την κατεύθυνση κάθε δύναμης και βλέπει πώς αλλάζει η συνισταμένη. Στις συναρτήσεις αλλάζει έναν συντελεστή και βλέπει την καμπύλη να μετακινείται.</p><p>Έτσι καταλαβαίνει το «γιατί» πίσω από τους τύπους, αντί να τους αποστηθίζει. Χρησιμοποιούμε εργαλεία όπως GeoGebra, Desmos και PhET.</p></template>
+<template id="txt-3-apories-aythimeron"><p>Το πιο συχνό πρόβλημα στο διάβασμα: το παιδί κολλάει σε μια άσκηση το απόγευμα και μένει με την απορία μέχρι το επόμενο μάθημα ή την αφήνει.</p><p>Με την προσωπική του εφαρμογή στέλνει την απορία του την ίδια μέρα.</p><p>Παίρνει καθοδήγηση βήμα βήμα. Δεν του δίνουμε έτοιμη λύση αλλά υπόδειξη για το επόμενο βήμα, ώστε να φτάσει μόνο του στο αποτέλεσμα.</p><p>Έτσι η μελέτη στο σπίτι δεν σταματά και το παιδί μαθαίνει να ξεπερνά μόνο του τα εμπόδια.</p></template>
+<template id="txt-4-elegxos-proodou"><p>Μετά από κάθε μάθημα ο γονιός ενημερώνεται στο κινητό: τι δουλέψαμε, πώς τα πήγε το παιδί στις ασκήσεις και πού χρειάζεται προσοχή.</p><p>Βλέπει με απλά γραφήματα την πρόοδο ανά κεφάλαιο και από εβδομάδα σε εβδομάδα, χωρίς να χρειάζεται να ρωτήσει.</p><p>Πριν από κάθε διαγώνισμα ξέρουμε ακριβώς ποια κεφάλαια θέλουν επανάληψη, και εκεί εστιάζουμε.</p><p>Ο γονιός δεν μαθαίνει για ένα κενό από τον βαθμό. Το βλέπει νωρίς, όσο υπάρχει ακόμα χρόνος να καλυφθεί.</p><p>Ο γονιός μπορεί να κάνει και τις δικές του προτάσεις για να βελτιώσουμε την εφαρμογή με την οποία βλέπει την πρόοδο του παιδιού: να προσθέσουμε κουμπιά ή κριτήρια που θεωρεί κατάλληλα για το δικό του παιδί.</p></template>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle" hidden>
+ <button class="vclose" type="button" id="vclose" aria-label="Κλείσιμο">✕</button>
+ <div class="vbox">
+  <img id="vimg" alt="">
+  <h2 id="vtitle"></h2>
+  <div class="vtext" id="vtext"></div>
+  <div class="vbtns"><button type="button" id="vback">Πίσω στο φυλλάδιο</button></div>
+ </div>
+</div>
+
+<div class="vmodal" id="fmodal" role="dialog" aria-modal="true" aria-labelledby="ftitle" hidden>
+ <button class="vclose" type="button" id="fclose" aria-label="Κλείσιμο">✕</button>
+ <div class="vbox fbox">
+  <h2 id="ftitle">Στείλτε μου μήνυμα</h2>
+  <form name="minyma" id="mform" method="POST" data-netlify="true" netlify-honeypot="website">
+   <input type="hidden" name="form-name" value="minyma">
+   <input type="hidden" name="pigi" id="fpigi" value="">
+   <p class="hp"><label>Μην το συμπληρώσετε: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+   <label for="fname">Όνομα</label><input id="fname" name="onoma" autocomplete="name" required>
+   <label for="ftel">Τηλέφωνο</label><input id="ftel" name="tilefono" type="tel" inputmode="tel" autocomplete="tel" required>
+   <label for="fmsg">Μήνυμα</label><textarea id="fmsg" name="minyma" rows="5" placeholder="Π.χ. τάξη του παιδιού, μάθημα, τι σας απασχολεί" required></textarea>
+   <p class="fnote">Τα στοιχεία σας τα βλέπω μόνο εγώ και τα χρησιμοποιώ μόνο για να σας απαντήσω.</p>
+   <div class="vbtns"><button type="submit" class="send" id="fsend">Αποστολή</button></div>
+   <p class="fstat" id="fstat" role="status"></p>
+  </form>
+ </div>
+</div>
+<div class="cbar" id="cbar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>Με την άδειά σας, το Microsoft Clarity καταγράφει ανώνυμα πώς κινείται κανείς στη σελίδα (κλικ, κύλιση), ώστε να τη βελτιώνω. Τα κείμενα κρύβονται και δεν συλλέγονται προσωπικά στοιχεία. <a href="https://privacy.microsoft.com/el-gr/privacystatement" target="_blank" rel="noopener">Περισσότερα</a></p>
+  <div class="cb"><button type="button" class="no" id="cno">Απόρριψη</button><button type="button" class="yes" id="cyes">Αποδοχή</button></div>
+</div>
+
+<script>
+/* γράμματα τίτλου: το καθένα «πέφτει» στη θέση του */
+(function(){
+  var h=document.querySelector('h1'), t=h.textContent; h.setAttribute('aria-label',t); h.textContent='';
+  t.split('').forEach(function(c,i){ var sp=document.createElement('span'); sp.className='l'; sp.style.setProperty('--i',i); sp.setAttribute('aria-hidden','true'); sp.textContent=c; h.appendChild(sp); });
+})();
+</script>
+<script>
+/* Κείμενο ανά φωτογραφία: τα κείμενα είναι στα <template id="txt-..."> πιο πάνω. */
+(function(){
+  var m=document.getElementById('vmodal'), t=document.getElementById('vtitle'), x=document.getElementById('vtext'), im=document.getElementById('vimg'), last=null;
+  function open(card){
+    last=card; var n=card.getAttribute('data-v');
+    t.textContent=card.getAttribute('data-t');
+    im.src='img/'+n+'.jpg'; im.alt=card.querySelector('img').alt;
+    x.innerHTML=''; x.appendChild(document.getElementById('txt-'+n).content.cloneNode(true));
+    m.hidden=false; document.body.style.overflow='hidden'; document.getElementById('vclose').focus();
+    if(window.clarity) window.clarity('event','keimeno_'+n);
+  }
+  function close(){ m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
+  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){ open(c); }); });
+  document.getElementById('vclose').addEventListener('click',close);
+  document.getElementById('vback').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) close(); });
+})();
+</script>
+
+<script>
+/* φουσκίτσες: τιμή και «Διά ζώσης» */
+(function(){
+  var pairs=[['price','bubble','fouskitsa_timi'],['zosis','bzosis','fouskitsa_zosis']].map(function(x){ return {b:document.getElementById(x[0]), t:document.getElementById(x[1]), ev:x[2]}; });
+  function set(p,o){ p.t.hidden=!o; p.b.setAttribute('aria-expanded',o); if(o&&window.clarity) window.clarity('event',p.ev); }
+  pairs.forEach(function(p){ p.b.addEventListener('click',function(e){ e.stopPropagation(); var o=p.t.hidden; pairs.forEach(function(q){ set(q,false); }); set(p,o); }); });
+  document.addEventListener('click',function(e){ pairs.forEach(function(p){ if(!p.t.hidden&&!p.t.contains(e.target)) set(p,false); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') pairs.forEach(function(p){ set(p,false); }); });
+})();
+</script>
+<script>
+/* Φόρμα μηνύματος: πάει στο Netlify Forms (φόρμα «minyma»). Η πηγή ?src= μπαίνει κρυφά στο πεδίο «pigi». */
+(function(){
+  var m=document.getElementById('fmodal'), f=document.getElementById('mform'), st=document.getElementById('fstat'), btn=document.getElementById('fsend');
+  var src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^\w-]/g,'').slice(0,30);
+  document.getElementById('fpigi').value=src;
+  function open(){ m.hidden=false; document.body.style.overflow=''; document.body.style.overflow='hidden'; document.getElementById('fname').focus(); if(window.clarity) window.clarity('event','forma_anoigma'); }
+  function close(){ m.hidden=true; document.body.style.overflow=''; document.getElementById('msgopen').focus(); }
+  document.getElementById('msgopen').addEventListener('click',open);
+  document.getElementById('fclose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) close(); });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); btn.disabled=true; st.textContent='Αποστολή…';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); document.getElementById('fpigi').value=src; st.textContent='Ευχαριστώ! Το μήνυμα στάλθηκε. Θα σας απαντήσω σύντομα.'; if(window.fxConfetti) fxConfetti(); if(window.clarity) window.clarity('event','forma_apostoli'); })
+      .catch(function(){ st.textContent='Δεν στάλθηκε. Δοκιμάστε ξανά ή καλέστε στο 693 612 4103.'; })
+      .then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+<script>
+/* Εφέ: σύμβολα μαθηματικών/φυσικής στο φόντο, βολή που χτυπά τον στόχο, έκρηξη συμβόλων ανά φωτογραφία, κομφετί. */
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1. φόντο */
+  var cv=document.getElementById('fx'), cx=cv.getContext('2d'), W=0, H=0, dpr=Math.min(devicePixelRatio||1,2), P=[];
+  var SY=['π','∑','√x','∫','F=m·a','E=mc²','x²','Δv','sin θ','∞','y=ax²+bx+c','λ','Ω','v=Δx/Δt','≈','∂','θ','Fₓ','a²+b²=c²','%'];
+  function size(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  function mk(y){ return {t:SY[Math.random()*SY.length|0], x:Math.random()*W, y:y==null?Math.random()*H:y, s:14+Math.random()*22, v:.15+Math.random()*.45, r:(Math.random()-.5)*.6, vr:(Math.random()-.5)*.004, a:.10+Math.random()*.16}; }
+  size(); addEventListener('resize',size);
+  var N=W<700?18:30; for(var i=0;i<N;i++) P.push(mk());
+  var run=!still;
+  function draw(){
+    if(!run) return;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){ var p=P[i]; p.y-=p.v; p.r+=p.vr; if(p.y<-40){ P[i]=mk(H+30); continue; }
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=p.a; cx.fillStyle='#FFE45C'; cx.font='800 '+p.s+'px Commissioner,sans-serif'; cx.textAlign='center'; cx.fillText(p.t,0,0); cx.restore(); }
+    requestAnimationFrame(draw);
+  }
+  document.addEventListener('visibilitychange',function(){ var r=!document.hidden&&!still; if(r&&!run){ run=true; requestAnimationFrame(draw); } else run=r; });
+  if(run) requestAnimationFrame(draw);
+
+  /* 2. βολή: μια μπάλα σε παραβολή από κάτω αριστερά πέφτει στο κέντρο του στόχου */
+  var grid=document.querySelector('.grid'), tg=document.querySelector('.target');
+  function burst(host,x,y,n,cols){ for(var i=0;i<n;i++){ var d=document.createElement('span'); d.className='spark'; d.style.background=cols[i%cols.length]; d.style.left=x+'px'; d.style.top=y+'px'; host.appendChild(d);
+      var a=Math.random()*Math.PI*2, r=30+Math.random()*60; d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*r-50)+'%,'+(Math.sin(a)*r-50)+'%) scale(.2)',opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=function(){ this.effect.target.remove(); }; } }
+  function shoot(){
+    if(still||!grid.animate) return;
+    var g=grid.getBoundingClientRect(), t=tg.getBoundingClientRect();
+    var x0=-g.width*.02, y0=g.height*1.02, x1=t.left-g.left+t.width/2, y1=t.top-g.top+t.height/2, top=-g.height*.08;
+    var ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'); svg.setAttribute('class','traj'); svg.setAttribute('viewBox','0 0 '+g.width+' '+g.height);
+    var path=document.createElementNS(ns,'path'), pts=[], k=[];
+    for(var i=0;i<=40;i++){ var u=i/40, x=x0+(x1-x0)*u, y=(1-u)*(1-u)*y0+2*(1-u)*u*top+u*u*y1; pts.push((i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)); k.push({transform:'translate('+(x-g.width*.022)+'px,'+(y-g.width*.022)+'px)'}); }
+    path.setAttribute('d',pts.join('')); path.setAttribute('fill','none'); path.setAttribute('stroke','#FFE45C'); path.setAttribute('stroke-width','2.5'); path.setAttribute('stroke-dasharray','2 7'); path.setAttribute('stroke-linecap','round');
+    svg.appendChild(path); grid.appendChild(svg);
+    var len=path.getTotalLength(); path.style.strokeDashoffset=0;
+    var ball=document.createElement('span'); ball.className='ball'; grid.appendChild(ball);
+    ball.animate(k,{duration:1100,easing:'linear'}).onfinish=function(){
+      ball.remove(); tg.classList.remove('hit'); void tg.offsetWidth; tg.classList.add('hit');
+      burst(grid,x1,y1,18,['#FFC21A','#E0262B','#2BA36B','#fff']);
+      svg.animate([{opacity:1},{opacity:0}],{duration:900,delay:300,fill:'forwards'}).onfinish=function(){ svg.remove(); };
+    };
+  }
+  setTimeout(shoot,2300);
+  tg.style.pointerEvents='auto'; tg.style.cursor='pointer'; tg.addEventListener('click',shoot);
+
+  window.fxConfetti=function(){ if(still) return; var C=['#FFC21A','#E0262B','#2BA36B','#18213D','#4FB79A','#fff'];
+    for(var i=0;i<70;i++){ var c=document.createElement('span'); c.className='conf'; c.style.background=C[i%C.length]; document.body.appendChild(c);
+      var x=Math.random()*innerWidth, dx=(Math.random()-.5)*160, rot=Math.random()*720;
+      c.animate([{transform:'translate('+x+'px,-20px) rotate(0)'},{transform:'translate('+(x+dx)+'px,'+(innerHeight+30)+'px) rotate('+rot+'deg)'}],{duration:1600+Math.random()*1200,easing:'cubic-bezier(.3,.1,.6,1)',delay:Math.random()*250}).onfinish=function(){ this.effect.target.remove(); }; } };
+  /* 3. πάτημα φωτογραφίας: έκρηξη συμβόλων με θέμα την κάρτα, κύμα κρούσης και «ζουμ» του παραθύρου από την κάρτα */
+  var TH={'1-ektypomenes-simeioseis':['✎','π','∑','√','≡','∫'],'2-diadrastika-montela':['→','↗','↘','F','θ','⟲'],'3-apories-aythimeron':['?','!','?','!','💡','?'],'4-elegxos-proodou':['▲','★','%','↑','✓','▮']};
+  var COL=['#FFC21A','#E0262B','#2BA36B','#18213D','#4FB79A','#fff'];
+  function boom(x,y,set){
+    var r=document.createElement('span'); r.className='ring'; r.style.left=x+'px'; r.style.top=y+'px'; document.body.appendChild(r);
+    r.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:1},{transform:'translate(-50%,-50%) scale(6)',opacity:0}],{duration:700,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=function(){ r.remove(); };
+    for(var i=0;i<22;i++){ var g=document.createElement('span'); g.className='glyph'; g.textContent=set[i%set.length]; g.style.color=COL[i%COL.length]; g.style.left=x+'px'; g.style.top=y+'px'; g.style.fontSize=(26+Math.random()*28)+'px'; document.body.appendChild(g);
+      var a=Math.random()*Math.PI*2, d=90+Math.random()*170, rot=(Math.random()-.5)*720;
+      g.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(0)',opacity:1},{offset:.6,opacity:1},{transform:'translate(calc(-50% + '+(Math.cos(a)*d)+'px),calc(-50% + '+(Math.sin(a)*d+60)+'px)) scale(1.2) rotate('+rot+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.15,.8,.35,1)'}).onfinish=function(){ this.effect.target.remove(); }; }
+  }
+  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(e){
+    if(still) return;
+    var r=c.getBoundingClientRect(), x=e.clientX||r.left+r.width/2, y=e.clientY||r.top+r.height/2;
+    boom(x,y,TH[c.getAttribute('data-v')]||['π']);
+    var box=document.querySelector('#vmodal .vbox');
+    box.animate([{transform:'translate('+(r.left+r.width/2-innerWidth/2)+'px,'+(r.top+r.height/2-innerHeight/2)+'px) scale(.25) rotate(-6deg)',opacity:0},{offset:.7,transform:'scale(1.03)',opacity:1},{transform:'none',opacity:1}],{duration:550,easing:'cubic-bezier(.2,.9,.3,1.1)'});
+  }); });
+})();
+</script>
+<script>
+/* Δοκιμή: στο παράθυρο «Έλεγχος προόδου» παίζει το επίσημο βίντεο του YouTube (ενσωμάτωση YouTube, ορατός player).
+   Το δικό μας μουσικό θέμα σιωπά όσο είναι ανοιχτό. Κλείνοντας το παράθυρο, ο player αφαιρείται και σταματά. */
+(function(){
+  var YT={'2-diadrastika-montela':'igeDca78qOA','3-apories-aythimeron':'K1knt0CMFIQ'}, YT_ID=null;
+  var vm=document.getElementById('vmodal'), tx=document.getElementById('vtext'); if(!vm||!tx) return;
+  var lastV=null;
+  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){ lastV=c.getAttribute('data-v'); YT_ID=YT[lastV]||null; window.__ytOn=!!YT_ID;
+    if(YT_ID){ setTimeout(function(){
+      var w=document.createElement('div'); w.className='yt'; w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      var cap=document.createElement('p'); cap.className='ytcap'; cap.textContent='♪ Μουσική από YouTube';
+      tx.appendChild(w); tx.appendChild(cap);
+      if(window.clarity) window.clarity('event','youtube_'+lastV);
+    },0); } }, true); });
+  new MutationObserver(function(){ if(vm.hidden){ var y=document.querySelector('.yt'); if(y) y.remove(); var c=document.querySelector('.ytcap'); if(c) c.remove(); window.__ytOn=false; } }).observe(vm,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+/* Μουσική: 5 δικά μας θέματα που «παίζονται» ζωντανά στον browser (Web Audio), χωρίς αρχεία και χωρίς δικαιώματα τρίτων.
+   Κύριο θέμα + ένα για κάθε παράθυρο φωτογραφίας. Ξεκινά μόνο όταν πατηθεί το κουμπί. */
+(function(){
+  var b=document.getElementById('music'), t=document.getElementById('mt'); if(!b) return;
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ b.remove(); return; }
+  var ctx=null, master=null, timer=null, next=0, step=0, on=false, cur='main';
+  function f(m){ return 440*Math.pow(2,(m-69)/12); }
+  function env(g,t0,a,d,v){ g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(v,t0+a); g.gain.exponentialRampToValueAtTime(.0001,t0+a+d); }
+  var dist=null; function curve(){ var n=2048,c=new Float32Array(n); for(var i=0;i<n;i++){ var x=i*2/n-1; c[i]=Math.tanh(x*12); } return c; }
+  function osc(type,fr,t0,dur,v,cut,useDist,glide){ var o=ctx.createOscillator(), g=ctx.createGain(), fl=ctx.createBiquadFilter(); o.type=type; o.frequency.setValueAtTime(fr,t0); if(glide) o.frequency.exponentialRampToValueAtTime(glide,t0+dur*.6); fl.type='lowpass'; fl.frequency.value=cut||2000;
+    if(useDist){ var ws=ctx.createWaveShaper(); ws.curve=dist||(dist=curve()); o.connect(ws); ws.connect(fl); } else o.connect(fl);
+    fl.connect(g); g.connect(master); env(g,t0,.008,dur,v); o.start(t0); o.stop(t0+dur+.05); }
+  var nb=null; function noise(t0,dur,v,hp){ if(!nb){ nb=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate); var d=nb.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+    var n=ctx.createBufferSource(), g=ctx.createGain(), fl=ctx.createBiquadFilter(); n.buffer=nb; fl.type='highpass'; fl.frequency.value=hp; n.connect(fl); fl.connect(g); g.connect(master); env(g,t0,.002,dur,v); n.start(t0); n.stop(t0+dur+.05); }
+  function kick(t0,v,low,len){ var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.setValueAtTime(150,t0); o.frequency.exponentialRampToValueAtTime(low||40,t0+.12); o.connect(g); g.connect(master); env(g,t0,.002,len||.3,v||.9); o.start(t0); o.stop(t0+(len||.3)+.05); }
+  /* Θέματα: bpm, συγχορδίες (4 μέτρα) και τι παίζει σε κάθε 16άκι */
+  var TH={
+    main:{bpm:96, vol:1, ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]], play:function(s,c,t0,S){ /* synthwave ηλιοβασίλεμα */
+      if(s%4===0) kick(t0); if(s===4||s===12) noise(t0,.18,.35,1200); if(s%2) noise(t0,.04,.12,7000);
+      osc('sawtooth',f(c[0]-24),t0,S*.9,.22,500); osc('square',f(c[[0,1,2,1][s%4]]+12),t0,S*.8,.06,2500);
+      if(s===0) c.forEach(function(m){ osc('sawtooth',f(m),t0,S*15,.05,1200); }); }},
+    '1-ektypomenes-simeioseis':{bpm:82, vol:1.15, ch:[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67]], play:function(s,c,t0,S){ /* lo-fi hip hop */
+      if(s===0||s===7||s===10) kick(t0,.7,45,.35); if(s===4||s===12) noise(t0,.22,.25,900); if(s%2===0) noise(t0,.03,.07,8000);
+      if(s===0||s===8) c.forEach(function(m){ osc('triangle',f(m),t0,S*7,.07,900); });
+      if(s===0||s===6||s===10) osc('sine',f(c[0]-24),t0,S*3,.3,300);
+      if(s===3||s===11||s===14) osc('triangle',f(c[[1,2,3][s%3]]+12),t0,S*1.5,.05,1800); }},
+    '2-diadrastika-montela':{bpm:140, vol:.8, ch:[[53,56,60],[53,56,60],[49,53,56],[51,55,58]], play:function(s,c,t0,S){ /* trap με 808 */
+      if(s===0||s===10) { kick(t0,1,35,.7); osc('sine',f(c[0]-24),t0,S*6,.45,200,false); }
+      if(s===8) noise(t0,.2,.4,1500);
+      var roll=(s>=12&&s<16); noise(t0,.025,.1,9000); if(roll) noise(t0+S/2,.02,.08,9000);
+      if(s%4===2) osc('square',f(c[[0,1,2,1][(s/4|0)]]+24),t0,S*1.6,.045,3000); }},
+    '3-apories-aythimeron':{bpm:150, vol:1.4, ch:[[60,64,67],[65,69,72],[67,71,74],[64,67,71]], play:function(s,c,t0,S){ /* arcade 8-bit */
+      if(s%4===0) kick(t0,.6,60,.12); if(s%4===2) noise(t0,.05,.15,3000);
+      osc('square',f(c[[0,1,2,1,0,2,1,2][s%8]]+12),t0,S*.7,.06,5000);
+      if(s%2===0) osc('triangle',f(c[0]-12),t0,S*1.6,.18,1500);
+      if(s===15) osc('square',f(c[2]+24),t0,S*.9,.05,6000,false,f(c[2]+31)); }},
+    '4-elegxos-proodou':{bpm:160, vol:.16, ch:[[40],[43],[45],[38]], play:function(s,c,t0,S){ /* rock / metal με παραμόρφωση */
+      kick(t0,.55,50,.12); if(s===4||s===12) noise(t0,.25,.45,800); if(s%2===0) noise(t0,.05,.09,6000);
+      var r=c[0]; if(s%8<6) { osc('sawtooth',f(r),t0,S*.8,.09,1800,true); osc('sawtooth',f(r+7),t0,S*.8,.07,1800,true); }
+      if(s===14) osc('sawtooth',f(r+12),t0,S*1.8,.08,2400,true); }}
+  };
+  function sched(){ var th=TH[cur]||TH.main, S=60/th.bpm/4; while(next<ctx.currentTime+.15){ var s=step%16, c=th.ch[Math.floor(step/16)%th.ch.length]; th.play(s,c,next,S); next+=S; step++; } }
+  function setTheme(n){ if(window.__ytOn&&n!=='main'){ if(on&&master){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0,ctx.currentTime,.1);} cur=n; return; } var k=TH[n]?n:'main'; if(k===cur&&!(on&&master&&master.gain.value<.01)) return; cur=k; step=0; if(on){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(.1,ctx.currentTime); master.gain.linearRampToValueAtTime(.5*TH[k].vol,ctx.currentTime+.5); if(window.clarity) window.clarity('event','mousiki_'+k); } }
+  function start(){
+    if(!ctx){ ctx=new AC(); master=ctx.createGain(); master.gain.value=.5; var comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination); }
+    master.gain.value=.5*TH[cur].vol; ctx.resume(); next=ctx.currentTime+.05; step=0; timer=setInterval(sched,40); on=true; b.setAttribute('aria-pressed','true'); t.textContent='Σίγαση';
+    if(window.clarity) window.clarity('event','mousiki_on');
+  }
+  function stop(){ clearInterval(timer); if(ctx) ctx.suspend(); on=false; b.setAttribute('aria-pressed','false'); t.textContent='Μουσική'; }
+  b.addEventListener('click',function(){ on?stop():start(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&on) stop(); });
+  /* αλλαγή θέματος όταν ανοίγει/κλείνει παράθυρο φωτογραφίας */
+  var lastCard='main';
+  document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){ lastCard=c.getAttribute('data-v'); }); });
+  var vm=document.getElementById('vmodal');
+  if(vm) new MutationObserver(function(){ setTheme(vm.hidden?'main':lastCard); }).observe(vm,{attributes:true,attributeFilter:['hidden']});
+  window.__setTheme=setTheme;
+})();
+</script>
+<script>
+/* Microsoft Clarity: φορτώνει ΜΟΝΟ μετά την «Αποδοχή» (GDPR). */
+var CLARITY_ID = 'zai1nf5w0z';
+(function(){
+  if(!CLARITY_ID) return;
+  var KEY='clarityConsent', bar=document.getElementById('cbar'), set=document.getElementById('cset');
+  function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function put(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+  function load(){
+    if(window.clarity) return;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+  }
+  set.hidden=false;
+  set.addEventListener('click',function(){ bar.hidden=false; });
+  document.getElementById('cyes').addEventListener('click',function(){ put('yes'); bar.hidden=true; load(); });
+  document.getElementById('cno').addEventListener('click',function(){
+    var had=get()==='yes'; put('no'); bar.hidden=true;
+    if(had && window.clarity){ window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'}); location.reload(); }
+  });
+  var c=get();
+  if(c==='yes') load(); else if(c!=='no') bar.hidden=false;
+})();
+</script>
+</body>
+</html>
