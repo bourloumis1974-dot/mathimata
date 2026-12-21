@@ -460,18 +460,9 @@ h1{font-family:var(--cond); padding:0 .04em; font-size:16.2cqw; line-height:.86;
   var lastV=null;
   document.querySelectorAll('.card').forEach(function(c){ c.addEventListener('click',function(){ lastV=c.getAttribute('data-v'); YT_ID=YT[lastV]||null; window.__ytOn=!!YT_ID;
     if(YT_ID){ setTimeout(function(){
-      var w=document.createElement('div'); w.className='yt'; w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?autoplay=1'+(YT_START[YT_ID]?'&start='+YT_START[YT_ID]:'')+'&enablejsapi=1&playsinline=1&rel=0&modestbranding=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      var w=document.createElement('div'); w.className='yt'; w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?autoplay=1'+(YT_START[YT_ID]?'&start='+YT_START[YT_ID]:'')+'&playsinline=1&rel=0&modestbranding=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
       var cap=document.createElement('p'); cap.className='ytcap'; cap.textContent='♪ Μουσική από YouTube';
       tx.appendChild(w); tx.appendChild(cap);
-      var st=YT_START[YT_ID]; if(st){ var fr=w.querySelector('iframe'), t0=Date.now(), done=false;
-        function cmd(f,a){ try{ fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*'); }catch(e){} }
-        fr.addEventListener('load',function(){ try{ fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*'); }catch(e){} });
-        function onm(e){ if(!/youtube/.test(e.origin)||done) return; var d; try{ d=JSON.parse(e.data); }catch(x){ return; }
-          var ct=d&&d.info&&typeof d.info.currentTime==='number'?d.info.currentTime:null;
-          if(ct!==null&&ct<st-1){ cmd('seekTo',[st,true]); }
-          if(ct!==null&&ct>=st-1){ done=true; window.removeEventListener('message',onm); }
-          if(Date.now()-t0>15000){ done=true; window.removeEventListener('message',onm); } }
-        window.addEventListener('message',onm); }
       if(window.clarity) window.clarity('event','youtube_'+lastV);
     },0); } }, true); });
   new MutationObserver(function(){ if(vm.hidden){ var y=document.querySelector('.yt'); if(y) y.remove(); var c=document.querySelector('.ytcap'); if(c) c.remove(); window.__ytOn=false; } }).observe(vm,{attributes:true,attributeFilter:['hidden']});
